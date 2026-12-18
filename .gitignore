@@ -1,0 +1,7 @@
+.env
+*.env
+__pycache__/
+*.pyc
+knowledge_base/processed/faiss_index/
+knowledge_base/processed/clean_text/
+knowledge_base/raw/
