@@ -43,7 +43,35 @@ def clean_html(html_text: str) -> str:
     text = "\n".join(lines)
     text = re.sub(r"[ \t]+", " ", text)
     return text.strip()
+def clean_html(html_text: str) -> str:
+    soup = BeautifulSoup(html_text, "html.parser")
+    for tag in soup(["script", "style", "noscript", "header", "footer", "nav", "aside"]):
+        tag.decompose()
 
+    main = (soup.find("main") or
+            soup.find("article") or
+            soup.find("div", class_=re.compile(r"content|main", re.I)))
+    if main:
+        soup = main
+
+    text = soup.get_text(separator="\n")
+    lines = [line.strip() for line in text.splitlines()]
+    lines = [line for line in lines if line]
+    text = "\n".join(lines)
+    text = re.sub(r"[ \t]+", " ", text)
+    
+    # ✅ ФИЛЬТРАЦИЯ МУСОРА
+    # Убираем JSON-объекты
+    text = re.sub(r'\{[^}]*"image[^}]*\}', '', text)
+    # Убираем PHP-объекты
+    text = re.sub(r'stdClass Object \([^)]*\)', '', text)
+    # Убираем HTML-теги (если остались)
+    text = re.sub(r'<[^>]+>', '', text)
+    # Убираем пустые строки
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    text = "\n".join(lines)
+    
+    return text.strip()
 
 def chunk_text(text: str, chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP):
     """Разбивает текст на фрагменты с перекрытием."""

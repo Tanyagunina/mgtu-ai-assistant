@@ -21,22 +21,24 @@ def get_retriever():
 
 def build_prompt(query: str, context_chunks: list) -> str:
     context = "\n\n---\n\n".join(
-        f"[{i+1}] {c['title']} ({c['source_url']})\n{c['text']}"
+        f"[{i+1}] {c['title']}\n{c['text']}"
         for i, c in enumerate(context_chunks)
     )
-    return f"""Ты — ИИ-ассистент студента МГТУ им. Г. И. Носова.
-Отвечай на вопрос, используя приведённый ниже контекст.
-Если в контексте есть информация по вопросу — обязательно используй её и дай ответ.
-Если вопрос НЕ про МГТУ (погода, рецепты, политика и т.п.) — скажи: «Я отвечаю только на вопросы о МГТУ им. Г. И. Носова. В базе знаний нет информации по этому вопросу.»
-Только если в контексте совсем нет нужных сведений — скажи: «В базе знаний нет информации по этому вопросу».
-Не придумывай факты, которых нет в контексте.
-Не используй Markdown (**, ##, ` и т.п.) — пиши обычным текстом.
-В конце укажи источники.
+    return f"""Ты — ИИ-ассистент студента МГТУ им. Г. И. Носова по имени СтудГид.
+
+ЗАДАЧА: ответь на вопрос студента, опираясь ТОЛЬКО на КОНТЕКСТ ниже.
+
+СТРОГИЕ ПРАВИЛА:
+1. ОТВЕЧАЙ ТОЛЬКО если в контексте есть прямая информация по вопросу.
+2. НЕ ВЫДУМЫВАЙ факты, цифры, даты, адреса, которых нет в контексте.
+3. Если в контексте НЕТ информации по вопросу — напиши ТОЛЬКО: "В базе знаний нет информации по этому вопросу."
+4. Если вопрос НЕ про МГТУ (погода, рецепты, политика) — напиши ТОЛЬКО: "Я отвечаю только на вопросы о МГТУ им. Г. И. Носова."
+5. Пиши обычным текстом, без Markdown.
 
 Контекст:
 {context}
 
-Вопрос: {query}
+Вопрос студента: {query}
 
 Ответ:"""
 
@@ -45,7 +47,7 @@ def ask_ollama(prompt: str) -> str:
         "model": OLLAMA_MODEL,
         "prompt": prompt,
         "stream": False,
-        "options": {"temperature": 0.1, "num_predict": 512}
+        "options": {"temperature": 0.05, "num_predict": 512}
     }
     try:
         r = requests.post(OLLAMA_URL, json=payload, timeout=300)
@@ -58,18 +60,38 @@ def answer_question(query: str, k: int = TOP_K) -> dict:
     print(f"[DEBUG] answer_question: {query}")
     retriever = get_retriever()
     chunks = retriever.search(query, k=k)
-    print(f"[DEBUG] поиск вернул {len(chunks)} фрагментов, max score={max((c['score'] for c in chunks), default=0):.3f}")
+    max_score = max((c["score"] for c in chunks), default=0)
+    print(f"[DEBUG] поиск вернул {len(chunks)} фрагментов, max score={max_score:.4f}")
 
-    if not chunks or all(c["score"] < 0.015 for c in chunks):
-        return {"answer": "В базе знаний нет информации по этому вопросу.", "sources": [], "chunks": chunks}
+    # ✅ ПОРОГ 0.015 — отказ если поиск не нашёл ничего релевантного
+    if not chunks or max_score < 0.015:
+        return {
+            "answer": "В базе знаний нет информации по этому вопросу.",
+            "sources": [],
+            "chunks": chunks,
+        }
 
     prompt = build_prompt(query, chunks)
     answer = ask_ollama(prompt)
 
+    # ✅ ПРОВЕРКА НА ГАЛЛЮЦИНАЦИИ: если LLM выдумал ответ
+    answer_lower = answer.lower()
+    hallucination_markers = [
+        "не знаю", "нет информации", "не могу найти",
+        "в базе нет", "не удалось найти", "к сожалению",
+        "в предоставленном контексте", "в контексте нет"
+    ]
+    if any(marker in answer_lower for marker in hallucination_markers):
+        return {
+            "answer": "В базе знаний нет информации по этому вопросу.",
+            "sources": [],
+            "chunks": chunks,
+        }
+
     sources = []
     seen = set()
     for c in chunks:
-        if c["source_url"] not in seen:
+        if c.get("source_url") and c["source_url"] not in seen:
             seen.add(c["source_url"])
             sources.append({"title": c["title"], "url": c["source_url"]})
 

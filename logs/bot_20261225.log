@@ -1,0 +1,80 @@
+2026-12-25 18:33:36,717 [INFO] ============================================================
+2026-12-25 18:33:36,718 [INFO] 🚀 Бот МГТУ запущен (группа 244347416)
+2026-12-25 18:33:36,719 [INFO] ============================================================
+2026-12-25 18:33:36,719 [ERROR] Критическая ошибка longpoll: cannot access local variable 'longpoll' where it is not associated with a value
+2026-12-25 18:33:36,720 [INFO] Переподключение через 1 сек...
+2026-12-25 18:33:37,843 [INFO] LongPoll переподключен
+2026-12-25 18:34:19,911 [INFO] ← От 431114156 (peer 431114156): Какая погода в магнитогорске
+2026-12-25 18:34:19,987 [INFO] No device provided, using cpu
+2026-12-25 18:34:19,991 [WARNING] Could not reach the Hub (Cannot reach https://huggingface.co/api/models/intfloat/multilingual-e5-small: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'intfloat/multilingual-e5-small'.
+2026-12-25 18:34:19,993 [INFO] Loading SentenceTransformer model from intfloat/multilingual-e5-small.
+2026-12-25 18:34:59,805 [ERROR] Ошибка при обработке запроса от 431114156
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 303, in process_message
+    keyboard = build_sources_keyboard(sources)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 138, in build_sources_keyboard
+    kb.add_button(
+TypeError: VkKeyboard.add_button() got an unexpected keyword argument 'action'
+2026-12-25 18:35:00,015 [INFO] → Отправлено пользователю 431114156 (187 симв.)
+2026-12-25 18:47:32,673 [INFO] ← От 184647390 (peer 184647390): Начать
+2026-12-25 18:47:52,800 [ERROR] Ошибка при обработке запроса от 184647390
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 303, in process_message
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 138, in build_sources_keyboard
+    res = answer_question(text)
+TypeError: VkKeyboard.add_button() got an unexpected keyword argument 'action'
+2026-12-25 18:47:53,304 [INFO] → Отправлено пользователю 184647390 (187 симв.)
+2026-12-25 18:48:20,883 [INFO] ← От 184647390 (peer 184647390): Привет
+2026-12-25 18:48:40,875 [ERROR] Ошибка при обработке запроса от 184647390
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 303, in process_message
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 138, in build_sources_keyboard
+    res = answer_question(text)
+TypeError: VkKeyboard.add_button() got an unexpected keyword argument 'action'
+2026-12-25 18:48:41,089 [INFO] → Отправлено пользователю 184647390 (187 симв.)
+2026-12-25 18:49:27,441 [INFO] ← От 91497396 (peer 91497396): какое расписание?
+2026-12-25 18:50:05,046 [ERROR] Ошибка при обработке запроса от 91497396
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 303, in process_message
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 138, in build_sources_keyboard
+    res = answer_question(text)
+TypeError: VkKeyboard.add_button() got an unexpected keyword argument 'action'
+2026-12-25 18:50:05,283 [INFO] → Отправлено пользователю 91497396 (187 симв.)
+2026-12-25 18:52:28,798 [INFO] ← От 184647390 (peer 184647390): привет
+2026-12-25 18:52:51,478 [ERROR] Ошибка при обработке запроса от 184647390
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 303, in process_message
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 138, in build_sources_keyboard
+    # ─────────────────────────────────────────────
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: VkKeyboard.add_button() got an unexpected keyword argument 'action'
+2026-12-25 18:52:51,731 [INFO] → Отправлено пользователю 184647390 (187 симв.)
+2026-12-25 18:56:10,313 [INFO] ← От 184647390 (peer 184647390): привет
+2026-12-25 18:56:19,216 [ERROR] Ошибка при обработке запроса от 184647390
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 303, in process_message
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 138, in build_sources_keyboard
+TypeError: VkKeyboard.add_button() got an unexpected keyword argument 'action'
+2026-12-25 18:56:19,474 [INFO] → Отправлено пользователю 184647390 (187 симв.)
+2026-12-25 18:57:57,086 [INFO] ← От 184647390 (peer 184647390): привет
+2026-12-25 18:58:06,127 [ERROR] Ошибка при обработке запроса от 184647390
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 303, in process_message
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 138, in build_sources_keyboard
+TypeError: VkKeyboard.add_button() got an unexpected keyword argument 'action'
+2026-12-25 18:58:06,367 [INFO] → Отправлено пользователю 184647390 (187 симв.)
+2026-12-25 18:58:53,415 [INFO] ← От 184647390 (peer 184647390): какое расписание
+2026-12-25 18:59:32,116 [ERROR] Ошибка при обработке запроса от 184647390
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 303, in process_message
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 138, in build_sources_keyboard
+TypeError: VkKeyboard.add_button() got an unexpected keyword argument 'action'
+2026-12-25 18:59:32,324 [INFO] → Отправлено пользователю 184647390 (187 симв.)
+2026-12-25 19:01:22,844 [INFO] ← От 184647390 (peer 184647390): какое расписание
+2026-12-25 19:02:06,574 [ERROR] Ошибка при обработке запроса от 184647390
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 303, in process_message
+  File "C:\Users\User\Desktop\bot\botvk_bot.py", line 138, in build_sources_keyboard
+TypeError: VkKeyboard.add_button() got an unexpected keyword argument 'action'
+2026-12-25 19:02:06,833 [INFO] → Отправлено пользователю 184647390 (187 симв.)
