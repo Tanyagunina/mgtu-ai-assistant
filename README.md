@@ -236,11 +236,11 @@
 
 | Участник | Роль | Задачи | Вклад (коммиты) |
 | :--- | :--- | :--- | :--- |
-| [Никита] | Сбор базы знаний | `sources.csv`, `download_sources.py`, `clean_and_chunk.py` | 20+ коммитов |
-| [Таня] | RAG и бот | `index_chunks.py`, `search.py`, `rag_pipeline.py`, `botvk_bot.py` | 25+ коммитов |
-| [Таня] | Benchmark и метрики | `scenarios.csv`, `run_benchmark.py`, `metrics.py`, `analyze_errors.py` | 20+ коммитов |
+| [Таня] | Сбор базы знаний | `sources.csv`, `download_sources.py`, `clean_and_chunk.py` | 20+ коммитов |
+| [Никита] | RAG и бот | `index_chunks.py`, `search.py`, `rag_pipeline.py`, `botvk_bot.py` | 25+ коммитов |
+| [Никита] | Benchmark и метрики | `scenarios.csv`, `run_benchmark.py`, `metrics.py`, `analyze_errors.py` | 20+ коммитов |
 | [Таня] | Документация и защита | `docs/*`, `README.md`, презентация | 15+ коммитов |
-| [Никита] | Тестирование | Прогон benchmark, анализ ошибок, правки разметки | 10+ коммитов |
+| [Таня] | Тестирование | Прогон benchmark, анализ ошибок, правки разметки | 10+ коммитов |
    # Журнал использования ИИ-инструментов
    
    ## 25.12.2026 — [Татьяна]
